@@ -1,0 +1,15 @@
+from fastapi import Header, HTTPException
+from typing_extensions import Annotated
+
+
+async def get_token_header(x_token: Annotated[str, Header()]):
+    """Any other value than `fake-super-secret-token` raise an error."""
+    if x_token != "fake-super-secret-token":
+        raise HTTPException(status_code=400, detail="X-Token header invalid")
+
+
+async def get_query_token(token: str):
+    """Any other value than `jessica` raise an error."""
+    if token != "jessica":
+        raise HTTPException(status_code=400,
+                            detail="No Jessica token provided")
